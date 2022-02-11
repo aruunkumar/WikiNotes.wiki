@@ -63,10 +63,78 @@ Availability Zone vs Region - An Availability Zone (AZ) is one or more discrete 
     * Uses simple messaging vs use of ESB for communication.
     * Lightweight protocol vs Multiple protocols
 
-```javascript
-var person = {  firstName:"John",    lastName: "Doe",
-         fullName: function() {
-         return this.firstName + " " + this.lastName; }}
-var myObject = { firstName:"Mary", lastName: "Doe" }
-person.fullName.call(myObject);  // Will return "Mary Doe"
-```
+**How to decompose the application into services?**
+* Decompose by business capability and define services corresponding to business capabilities.
+* Decompose by domain-driven design subdomain.
+* Decompose by verb or use case and define services that are responsible for particular actions. e.g. a Shipping Service that’s responsible for shipping complete orders.
+* Decompose by by nouns or resources by defining a service that is responsible for all operations on entities/resources of a given type. e.g. an Account Service that is responsible for managing user accounts.
+
+## Patterns
+* Implementing transactions that span services - use the Saga pattern.
+    * Implement each business transaction that spans multiple services as a saga, which is a sequence of local transactions. Each local transaction updates the database and publishes a message or event to trigger the next local transaction in the saga. If a local transaction fails then the saga executes a series of compensating transactions that undo the changes that were made by the preceding local transactions. Compensating ten pattern described in detail below. 	
+    * Choreography - each local transaction publishes domain events that trigger local transactions in other services
+    * Orchestration - an orchestrator (object) tells the participants what local transactions to execute
+* Implementing queries that span services:
+    * API Composition - the application performs the join rather than the database. Consists of an API/app which invokes the services that own the data and performs an in-memory join of the results. An API gateway often does this function.
+    * Command Query Responsibility Segregation (CQRS) - maintain one or more materialized views that contain data from multiple services. The views are kept by services that subscribe to events that each services publishes when it updates its data. 
+
+** API Gateway** - 
+    * Is the single entry point for all clients. Some requests are simply proxied/routed to the appropriate service. It handles other requests by fanning out to multiple services. 
+    * Rather than provide a one-size-fits-all style API, the API gateway can expose a different API for each client. 
+    * API gateway might also implement security
+    * Backends for frontends is another pattern where we defines a separate API gateway for each kind of client.  
+    * Insulates the clients from how the application is partitioned into microservices and the problem of determining the locations of service instances
+    * Reduces the number of requests/roundtrips.  
+
+* Service Discovery Patterns -
+    * Client-side discovery - the client obtains the location of a service instance by querying a Service Registry, which knows the locations of all service instances. 
+    * In One data, etcd is the service registry and the router is HAProxy as shown in diagram 2 ie. It uses server side discovery.
+￼
+<img width="513" alt="Pattern Client-side discovery" src="https://user-images.githubusercontent.com/38814086/153671554-9e797253-480f-4af6-8462-3053b4869089.png">
+
+    * Server-side discovery - When making a request to a service, the client makes a request via a router (a.k.a load balancer) that runs at a well known location. The router queries a service registry, which might be built into the router, and forwards the request to an available service instance. An AWS Elastic Load Balancer (ELB) is an example of a server-side discovery router. A client makes HTTP(s) requests (or opens TCP connections) to the ELB, which load balances the traffic amongst a set of EC2 instances. Some clustering solutions such as Kubernetes and Marathon run a proxy on each host that functions as a server-side discovery router. In order to access a service, a client connects to the local proxy using the port assigned to that service. The proxy then forwards the request to a service instance running somewhere in the cluster.
+￼
+<img width="521" alt="Pattern Server-side discovery" src="https://user-images.githubusercontent.com/38814086/153671589-763fa409-96f2-4ee4-9422-8d3b86814e4d.png">
+
+
+* **Hosting Patterns**
+    * Single service Instance per host
+    * Multiple service instances per host - Run multiple instances of different services on a host (physical or VM). There are various ways of deploying a service instance on a shared host including:  a. Deploy each service instance as a JVM process. For example, a Tomcat or Jetty instances per service instance. b.Deploy multiple service instances in the same JVM. For example, as web applications 
+    * While multiple service instance is More efficient resource utilization, it also has drawbacks such as Risk of conflicting resource requirements, Risk of conflicting dependency versions, Difficult to limit the resources consumed by a service instance etc.
+    * Serverless is another hosting pattern 
+* **Cross cutting concerns Patterns **-
+    * Microservice chasis pattern - Instead of handling cross cutting concerns in every micro service such as logging, tracing, metrics etc use a chassis framework that has these capabilities.
+    * Externalized config - Externalize all application configuration including the database credentials and network location. On startup, a service reads the configuration from an external source, e.g. OS environment variables, etc.
+
+
+
+**Serverless**
+Stateless compute containers that are event-triggered, ephemeral and fully managed by 3rd party
+BaaS vs FaaS - BaaS is more services such as Authentication, database etc that is directly used by rich client apps( mobile app or SPA) whereas FaaS is a proper app server equivalent with buss logic.
+FaaS is very beneficial in event driven architectures as we can have functions respond to an event instead of running all the time.
+Restriction on state. They are stateless i.e. no guarantee that state is persisted across multiple invocations.
+Cannot be long running.
+Cold start is also a concern with FaaS.
+
+## AWS
+ 
+* Ubuntu package manager is apt. Command syntax….> apt-get install nginx
+* For RHEL it is yum. Ex. Yum install nginx
+* Nginx is a reverse proxy server/webserver. It is an efficient web server routing multiple requests on port 80 to different application servers based on the requested domain or even route high volume internet traffic to the same domain on port 80 to multiple instances of the application server.
+* Fetching data from Graphql server via POST; 
+	$ curl -X POST -H "x-api-key: --REDACTED--" https://wm3mz6anrjbrfpgbewnyyrio3u.appsync-api.us-east-1.amazonaws.com/graphql -d '{ "query": "query list {\ngetTickets { ticketNumber\n pnrNumber\n }\n}"}'
+	Response:
+	{"data":{"getTickets":[{"ticketNumber":"12345","pnrNumber":null},{"ticketNumber":"0001020202020","pnrNumber":"ABC123"}]}}
+*  
+ 
+ 
+**Networking**
+￼
+<img width="458" alt="Route table" src="https://user-images.githubusercontent.com/38814086/153671729-d48dce32-1b2d-4a1b-91c8-7bbdb42045f3.png">
+
+![image](https://user-images.githubusercontent.com/38814086/153671907-f734dc63-1e2b-4585-826f-5a1ac6e3fa5a.png)
+
+
+**Application Load Balancer**
+Enables routing to multiple applications running as containers on the same node. Useful in a microservice based system.
+
