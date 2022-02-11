@@ -63,7 +63,7 @@ Availability Zone vs Region - An Availability Zone (AZ) is one or more discrete 
     * Uses simple messaging vs use of ESB for communication.
     * Lightweight protocol vs Multiple protocols
 
-```
+```javascript
 var person = {  firstName:"John",    lastName: "Doe",
          fullName: function() {
          return this.firstName + " " + this.lastName; }}
