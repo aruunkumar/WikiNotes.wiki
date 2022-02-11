@@ -62,7 +62,7 @@ Examples of LAN technology: Ethernet, Token Ring, and Fibber Distributed Data In
 	→ B-router or Bridge/Router: a single device that combines both the functions of bridge and router. 
 	→ Gateway: a network device that connects two different systems, using direct and systematic translation between protocols.
 
-**OSI Layers **
+**OSI Layers**
 - Physical layer (defines the physical characteristics of the network)  - ensures a safe and efficient travel of data; consists of electronic circuits for data transmission etc.
 - Data-link layer (provides safe communication of data over the physical network)  - in charge of data encapsulation under the form of packets and their interpretation at the physical layer. 
 - Network layer (handles connection to the network by the higher layers) - in charge of packets transmission from a source A to a destination B.
@@ -77,7 +77,7 @@ Examples of LAN technology: Ethernet, Token Ring, and Fibber Distributed Data In
 
 The TCP/IP Model -Consists of only 4 layers: application, transport, internet and network.
 
-**Internet Protocol (IP) **
+**Internet Protocol (IP)**
 - Overview -The IP protocol provides two main functionality: 
 	→Decomposition of the initial information flow into packets of standardized size, and reassembling at the destination. 
 	→Routing of a packet through successive networks, from the source machine to the destination identified by its IP address
@@ -94,7 +94,7 @@ The TCP/IP Model -Consists of only 4 layers: application, transport, internet an
 -Packets are numbered, and reassembled on arrival, using sequence and sequence acknowledge numbers. 
 -TCP also improves the capability of IP by specifying port numbers. → There are 65,536 different TCP ports (sockets) through which every TCP/IP machine can talk.
 
-**User Datagram Protocol (UDP) **
+**User Datagram Protocol (UDP)**
 -Datagram protocol also built on top of IP. 
 -Has the same packet-size limit (64Kb) as IP, but allows for port number specification. 
 -Provides also 65,536 different ports. -Hence, every machine has two sets of 65,536 ports: one for TCP and the other for UDP. 
@@ -127,24 +127,28 @@ The TCP/IP Model -Consists of only 4 layers: application, transport, internet an
 - Traditionally, each of the regular classes (A-C) divided the networking and host portions of the address differently to accommodate different sized networks. However this method is not used anymore
 - Each of the normal classes also have a range within them that is used to designate private network addresses. For ex, for class A, 10.0.0.0 to 10.255.255.255 are private. Similarly 172.16.0.0 to 172.31.255.255 and 192.168.0.0 to 192.168.255.255 for classes B & C.
 
-The process of dividing a network into smaller network sections is called subnetting.
+The process of dividing a network into smaller network sections is called **subnetting**.
 Each address space is divided into a network portion and a host portion. The amount the address that each of these take up is dependent on the class. For ex, for Class C the first 3 octets are used to describe the network and the last one for host.
 A netmask is basically a specification of the amount of address bits that are used for the network portion. A subnet mask is another netmask within used to further divide the network.
 Netmask is usually represented as, for ex., 255.255.255.0 - this means the first 24 bits are for network and last 8 bits are for the host.
 
-**CIDR - **
+**CIDR -**
 - Classless Inter-Domain Routing, was developed as an alternative to traditional subnetting. The idea is that you can add a specification in the IP address itself as to the number of significant bits that make up the routing or networking portion.
 - In CIDR notation we express IPs as, for example, 192.168.0.15/24 . Here the /24 indicates that 24 bits are reserved for network.
 - A network can be subdivided further. For instance, a network 134.122.0.0./16 can be subdivided into /19 networks. 
     - This means an additional 3 bits are re- allocated for the network and this provide us with 2^3 or 8 networks in addition. 
     - The netmask in binary would be 19 ones followed by 13 zeros which can be represented in hex as 0xFFFFE000. Hence the netmask would be 255.255.224.0. 
     - This network would have 32-19=13 bits for hosts. Therefore we would get 2^13-2 = 8190 hosts. 
-    - The network addresses of the 8 networks would be 
-		134.122.0.0 		134.122.32.0 		134.122.64.0 
-		134.122.96.0 		134.122.128.0 		134.122.160.0 		134.122.192.0 		134.122.224.0
+    - The network addresses of the 8 networks would be
+134.122.0.0 	
+134.122.32.0 		
+134.122.64.0
+134.122.96.0 
+134.122.128.0
+134.122.160.0 
+134.122.192.0
+134.122.224.0
     - To calculate the above, we need to change the value of the first 3 bites in the 3rd octet. Ex: 0000 0000, 0010 0000, 0100 0000 etc..
-- 
-
 
 
 **DHCP** - Dynamic Host Configuration Protocol 
