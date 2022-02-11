@@ -140,14 +140,16 @@ Netmask is usually represented as, for ex., 255.255.255.0 - this means the first
     - The netmask in binary would be 19 ones followed by 13 zeros which can be represented in hex as 0xFFFFE000. Hence the netmask would be 255.255.224.0. 
     - This network would have 32-19=13 bits for hosts. Therefore we would get 2^13-2 = 8190 hosts. 
     - The network addresses of the 8 networks would be
-134.122.0.0 	
-134.122.32.0 		
-134.122.64.0
-134.122.96.0 
-134.122.128.0
-134.122.160.0 
-134.122.192.0
-134.122.224.0
+  ```
+     134.122.0.0
+     134.122.32.0
+     134.122.64.0
+     134.122.96.0
+     134.122.128.0
+     134.122.160.0
+     134.122.192.0
+     134.122.224.0
+  ```
     - To calculate the above, we need to change the value of the first 3 bites in the 3rd octet. Ex: 0000 0000, 0010 0000, 0100 0000 etc..
 
 
