@@ -1,4 +1,9 @@
 ## Fundamentals
+
+**Ecosystem**
+
+<img width="1006" alt="Android" src="https://user-images.githubusercontent.com/38814086/153947498-3f47caaf-1bd0-404b-9b96-3a3cee117007.png">
+
 **Access Levels**
 
 |Modifier |	Class |	Package |	Subclass (diff pkg) |	World |
@@ -303,7 +308,7 @@ If there is a need of thread-safe operation then use Hashtable.
 ```
 - When an error occurs the OnError method is called and the subscription ends immediately.
 - Observable can be combined from diff sources using Observable.merge - which combines outputs of multiple observables - or Observable.zip - which combines 2 sequence of values as pairs. This is accomplished by passing a function that defines how the pairs should be processed.
-  ￼
+<img width="802" alt="Pasted Graphic" src="https://user-images.githubusercontent.com/38814086/153947605-e647f90c-17af-4021-ab79-43c788f05951.png">
 
 ### Serialization / Deserialization
 * Serialization - an object can be represented as a sequence of bytes that includes the object's data as well as information about the object's type and the types of data stored in the object.
@@ -342,6 +347,7 @@ To deserialize:
 ```
 
 ### Multithreading
+<img width="706" alt="New Thread()" src="https://user-images.githubusercontent.com/38814086/153947650-1e644bec-43a7-4c89-aa70-002d8892adc6.png">
 
 **Create a Thread by Implementing a Runnable Interface**
 * Need to implement a run() method provided by a Runnable interface. This method provides an entry point for the thread and you will put your complete business logic inside this method. Ex. `public void run();`
@@ -474,7 +480,9 @@ public synchronized void calculate() {
 * Objects that are not reachable from the stack are marked as GC eligible and JVM controls when GC runs.
 * Strings are immutable. I.e. if we assign a new string value to a var a new string obj is created and assigned to the var and the old one is marked as GC eligible.
 * In Java objects are passed by value i.e. the reference to the obj is passed by value.
-  ￼
+
+<img width="839" alt="Passing Values" src="https://user-images.githubusercontent.com/38814086/153947706-e97a1008-7333-4bae-a662-8a95c6c9902d.png">
+
 * The final keyword is used to ensure variables are not reassigned. However, we can still define a var as final and not initialize it straightway and assign it later (but only once). We can also change the properties of a class that is referenced by a final variable reference. Ex: `final Customer c = new Customer(“Man”); c.setName(“new”)`  —> this is valid
 * Escaping References or Escaping encapsulation -
     * If we have a class that returns pointers to its object then it is an escaping reference as the caller can mutate the object.
@@ -508,6 +516,7 @@ Str.delete(1,3);
 
 
 ## Spring Framework
+<img width="1018" alt="Spring Projects" src="https://user-images.githubusercontent.com/38814086/153947741-5cd03001-309a-4de2-84ea-d95188ca9a0c.png">
 
 
 **Spring Boot Features**
