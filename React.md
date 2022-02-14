@@ -1,5 +1,3 @@
-# React
-
 * Install Babel CLI globally - npm install -g babel-cli
 * Install Babel presets to prj folder -  npm install babel-preset-react@6.24.1 babel-preset-env@1.5.2
 * Command to run babel to compile and copy to public folder ->  Babel src/app.js --out-file=public/scripts/app.js --presets=env,react --watch
