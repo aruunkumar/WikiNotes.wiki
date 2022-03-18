@@ -159,6 +159,13 @@ Netmask is usually represented as, for ex., 255.255.255.0 - this means the first
 - IP addresses from a DHCP server are normally leased, and must be renewed periodically.
 
 
+**DNS**
+
+![image](https://user-images.githubusercontent.com/38814086/159007549-2172eed4-a547-4083-b0f0-9d036902e3bf.png)
+
+![image](https://user-images.githubusercontent.com/38814086/159008052-17577b45-907c-41a4-b6cb-611b920221ca.png)
+
+
 **NAT or Network Address Translation,** allows the addresses to be rewritten when packets traverse network borders to allow them to continue on to their correct destination. This allows the same IP address to be used on multiple, isolated networks while still allowing these to communicate with each other if configured correctly. A NAT device forwards traffic from the instances in the private subnet to the internet or other AWS services, and then sends the response back to the instances. When traffic goes to the internet, the source IPv4 address is replaced with the NAT device’s address and similarly, when the response traffic goes to those instances, the NAT device translates the address back to those instances’ private IPv4 addresses. 
 NAT devices are not supported for IPv6 traffic—use an egress-only Internet gateway instead.
 
