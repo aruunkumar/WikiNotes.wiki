@@ -578,10 +578,12 @@ Spring Security - Provides authN & authZ
 - The JPA specification lets you define which objects should be persisted, and how those objects should be persisted. They basically provides some kind of ORM layer.
 - Object Relational Mapping or ORM is responsible for managing the conversion of software objects to interact with the tables and columns in a relational database.
 - By default, the name of the object being persisted becomes the name of the table, and fields become columns.
+- In JDBC, when you write each query, you need to include all the details required for CRUD operations, such as table names, column names. In JPA (which uses JDBC "under the hood"), you also specify this data, but only once, when annotating a Java class.
 - JPA is not a tool or framework; rather, it defines a set of concepts that can be implemented by any tool or framework.
-- Hibernate ORM is one of the most mature JPA implementations. Other examples are EclipseLink, Spring Data JPA etc
+- Hibernate ORM is one of the most mature JPA implementations. Other examples are EclipseLink, Spring Data JPA etc.
+- By default, Spring Data JPA uses Hibernate as the ORM provider (to execute queries).
 - Traditional approach to persist data in DB was to use plain JDBC and prepared statements to execute sql queries directly on the DB. With JPAs, the conversion of Java objects to equivalent queries are handled by the JPA.
-- With JPA an object can be save to DB with just a simple command like musicanManager.save(objname);
+- With JPA an object can be saved to DB with just a simple command like musicanManager.save(objname);
 - In order to achieve this the JPA needs to be defined and use annotations to inform JPA which objects should be persisted, and how they should be persisted.
 - Attaching @Entity to a class informs JPA that this class and its objects should be persisted. Similarly @Id annotation designates a field as the primary key.
 - CRUD operations can then be carried out by executing the appropriate methods on the JPA class like save(), remove() etc.
